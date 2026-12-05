@@ -1,0 +1,38 @@
+# Credentials and per-machine configuration. Keep the blank-value template trackable.
+.env
+.env.*
+!.env.example
+config.local.*
+settings.local.*
+
+# Recordings, including mixed-case WAV extensions on Windows.
+*.[wW][aA][vV]
+
+# Private transcripts and date-named daily reports.
+[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9].[tT][xX][tT]
+[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9].[mM][dD]
+transcripts/
+summaries/
+daily-reports/
+
+# Runtime state, diagnostics, logs, model and tool caches.
+.daily-audio-progress.json
+.daily-audio-progress.json.tmp
+/.scratch/long-audio-segmentation/local/
+*.progress.json
+*.progress.json.tmp
+*.diagnostic*
+diagnostics/
+*.log
+logs/
+.cache/
+cache/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+
+# Approved synthetic fixtures are safe to track despite the private-data rules above.
+!examples/synthetic/**
+examples/synthetic/.cache/
